@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI &amp; ADAL AZAMAT — жасанды интеллект негізінде пәнаралық оқыту</title>
+<meta name="description" content="AI & ADAL AZAMAT: жасанды интеллект негізінде пәнаралық оқыту және оқушының жеке білім траекториясын қалыптастыруға арналған 3D сайт-платформа">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230a1430%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2720%27 fill=%27none%27 stroke=%27%23ffc83d%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%277%27 fill=%27%235fe3ff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,600;1,500;1,600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/models/horse.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/img3d.js"></script>
+<script src="js/audio-keys.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body data-view="home">
+<canvas id="gl" aria-label="Қазақстанның 3D цифрлық картасы"></canvas>
+<div id="labels" aria-hidden="false"></div>
+<div id="loader"><div class="ld-ring"><span></span></div><p>AI &amp; ADAL AZAMAT іске қосылуда…</p><small>3D әлем жүктелуде · интернет қажет</small></div>
+
+<aside class="side" id="side" aria-label="Бас мәзір">
+  <div class="side-top">
+    <a class="brand" href="#home" aria-label="Басты бет">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="10" fill="#4f46e5" stroke="#4f46e5" stroke-width="3"/><g stroke="#a78bfa" stroke-width="3" stroke-linecap="round"><path d="M20 4v6M32 4v6M44 4v6M20 54v6M32 54v6M44 54v6M4 20h6M4 32h6M4 44h6M54 20h6M54 32h6M54 44h6"/></g><path d="M22 40 32 22l10 18M26 34h12" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><b>AI &amp; <i>ADAL</i> AZAMAT</b><small>Информатика · 3D</small></span>
+    </a>
+    <button class="side-tg" id="sideTg" title="Мәзірді жию / ашу" aria-label="Мәзірді жию немесе ашу">«</button>
+  </div>
+  <nav class="mainnav" aria-label="Бөлімдер"><p class="sg">Саяхат</p><a href="#home" data-nav="home" title="Басты бет"><span class="ni">⌂</span><span class="nl">Басты бет</span></a><a href="#map" data-nav="map" title="3D цифрлық карта"><span class="ni">🗺️</span><span class="nl">3D цифрлық карта</span></a><a href="#worlds" data-nav="worlds" title="Пәнаралық әлемдер"><span class="ni">🌐</span><span class="nl">Пәнаралық әлемдер</span></a><a href="#machine" data-nav="machine" title="Уақыт машинасы"><span class="ni">⧗</span><span class="nl">Уақыт машинасы</span></a><a href="#vr" data-nav="vr" title="VR режимі"><span class="ni">🥽</span><span class="nl">VR режимі</span></a><a href="#vehicles" data-nav="vehicles" title="Көлік таңдау"><span class="ni">🛸</span><span class="nl">Көлік таңдау</span></a><p class="sg">Оқу</p><a href="#traj" data-nav="traj" title="Жеке траектория"><span class="ni">🧭</span><span class="nl">Жеке траектория</span></a><a href="#lab" data-nav="lab" title="Информатика зертханасы"><span class="ni">💻</span><span class="nl">Информатика зертханасы</span></a><a href="#robo" data-nav="robo" title="Робототехника"><span class="ni">🤖</span><span class="nl">Робототехника</span></a><a href="#library" data-nav="library" title="3D кітапхана"><span class="ni">📚</span><span class="nl">3D кітапхана</span></a><a href="#adal" data-nav="adal" title="Адал азамат"><span class="ni">🏅</span><span class="nl">Адал азамат</span></a><a href="#scientists" data-nav="scientists" title="Тұлғалар"><span class="ni">🎓</span><span class="nl">Тұлғалар</span></a><p class="sg">Сынып</p><a href="#online" data-nav="online" title="Онлайн сынып"><span class="ni">🟢</span><span class="nl">Онлайн сынып</span></a><a href="#cabinet" data-nav="cabinet" title="Кабинет"><span class="ni">🔐</span><span class="nl">Кабинет</span></a><p class="sg">Жоба</p><a href="#idea" data-nav="idea" title="Педагогикалық идея"><span class="ni">💡</span><span class="nl">Педагогикалық идея</span></a><a href="#author" data-nav="author" title="Автор"><span class="ni">👩‍🏫</span><span class="nl">Автор</span></a><a href="#qr" data-nav="qr" title="QR-код"><span class="ni">📱</span><span class="nl">QR-код</span></a></nav>
+  <p class="side-foot">№11 ЖББМ · Мұнайлы ауданы<br>Хожамбергенова Г. Б.</p>
+</aside>
+<div class="side-shade" id="sideShade"></div>
+<header class="topbar">
+  <button class="icon-btn burger" id="burger" title="Мәзір" aria-label="Мәзірді ашу">☰</button>
+  <div class="tb-right">
+    <a class="on-chip" href="#online" title="Қазір сайтта"><i id="netDot" class="on"></i><b id="onCount">1</b><span>онлайн</span></a>
+    <button class="user-chip" id="userChip" title="Кіру / Кабинет">👤 <b>Кіру</b></button>
+    <div class="year-chip" title="Жыл"><span>⧗</span><b id="vYear">2026</b></div>
+    <div class="score" title="Жұлдыздар мен медальдар"><span>★ <b id="starCount">0</b></span><span>🏅 <b id="medalCount">0</b></span></div>
+    <button id="qualBtn" class="icon-btn" title="Графика сапасы">HD</button>
+    <button id="muteBtn" class="icon-btn" title="Дыбыс">🔊</button>
+  </div>
+</header>
+
+<section class="hero" aria-label="Басты бет">
+  <canvas id="heroCv" aria-label="Қазақстанның цифрлық картасы: чипті басып, әлемге өт"></canvas>
+  <div class="hero-grid">
+    <div class="hero-in">
+      <p class="kicker"><i class="kz"></i>«Педагогикалық идеялар фестивалі» · «Шеберлік палитрасы» · информатика</p>
+      <h1><span class="g">AI &amp;</span><br><span class="c">ADAL AZAMAT</span><i class="cur"></i></h1>
+      <p class="lead">Жасанды интеллект негізінде пәнаралық оқыту және оқушының жеке білім траекториясын қалыптастыру: информатика арқылы физиканы, математиканы, географияны, тарихты және тілді 3D әлемде зерттейміз</p>
+      <div class="hero-btns"><button class="btn gold big" id="btnStart">🧭 Жеке траекториямды құру</button><button class="btn ghost big" id="btnMap">🗺️ 3D карта</button><button class="btn ghost big" id="btnOnline">🟢 Онлайн сынып</button><button class="btn ghost big" id="btnIdea">💡 Идея</button><button class="btn ghost big" id="btnQR">📱 QR</button></div>
+      <div class="hero-stats"><div><b id="statWorlds">12</b><span>пәнаралық 3D әлем</span></div><div><b id="statBooks">36</b><span>3D ойын-есеп</span></div><div><b id="statSims">15</b><span>зертхана мен симулятор</span></div><div><b>9</b><span>дағды бағыты</span></div></div>
+      <div class="author-mini"><img src="assets/img/author.jpg" alt="Автор"><div><small>Автор · информатика пәнінің мұғалімі</small><b>Хожамбергенова Гулшат Бахытжановна</b><span>Маңғыстау облысы, Ақтау қаласы, Мұнайлы ауданы, №11 ЖББМ</span></div></div>
+    </div>
+    <div class="term" id="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>qazaqstan.py — тірі код</span><b id="termRun">▶ run</b></div>
+      <div class="term-body" id="termBody"></div>
+      <p class="term-tip">Код жолын немесе картадағы чипті бас — әлемге цифрлық көпір салынады</p>
+    </div>
+  </div>
+</section>
+
+<aside class="hud" id="hud" aria-label="Саяхат көрсеткіштері">
+  <div class="hud-title">📡 Саяхат деректері</div>
+  <div class="hud-grid">
+    <div><small>Жылдамдық v</small><b id="hSpeed">0</b><i>км/сағ</i></div>
+    <div><small>Биіктік h</small><b id="hAlt">0</b><i>м</i></div>
+    <div><small>Жол s</small><b id="hKm">0</b><i>км</i></div>
+    <div><small>Уақыт t</small><b id="hTime">0 сағ</b></div>
+    <div class="w2"><small>Азимут</small><b id="hHead">0°</b></div>
+    <div class="w2"><small>GPS координаталар</small><b id="hCoord">—</b></div>
+  </div>
+  <div class="hud-near"><small>Ең жақын портал</small><span id="hNear">—</span><em id="hEta">t = s : v</em></div>
+  <canvas id="minimap" width="252" height="120" aria-label="Шағын карта"></canvas>
+  <p class="hud-leg"><i style="background:#5fe3ff"></i>оптикалық желі <i style="background:#ffd36b"></i>дерек пакеті 🛰 спутник</p>
+</aside>
+<div class="mounts" id="mounts" aria-label="Көлік">
+  <button data-mount="horse" title="Тұлпар">🐎<span>Тұлпар</span></button>
+  <button data-mount="robot" title="Робот">🤖<span>Робот</span></button>
+  <button data-mount="car" title="Электрокар">🚙<span>Электрокар</span></button>
+  <button data-mount="eagle" title="Бүркіт">🦅<span>Бүркіт</span></button>
+  <button data-mount="drone" title="Дрон">🛸<span>Дрон</span></button>
+  <button id="orbitBtn" title="Картаны айналдыру">🌐<span>Шолу</span></button>
+</div>
+<div class="keys" id="keysHelp"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> қозғалу · <kbd>Shift</kbd> үдеу · <span id="flyKeys"><kbd>Space</kbd>/<kbd>C</kbd> биіктік · </span><kbd>E</kbd> портал · тышқан — камера</div>
+<div class="prompt" id="prompt" hidden><span id="promptTxt"></span><button class="btn gold sm" id="promptBtn">Кіру</button></div>
+
+<div class="whud" id="wHud">
+  <div class="w-title"><small id="wYear"></small><b id="wTitle"></b><div class="w-stars" id="wStars"></div></div>
+  <div class="w-btns">
+    <button class="btn gold sm" id="wTour">▶ Аудиогид</button>
+    <button class="btn ghost sm" id="wVR">🥽 VR режимі</button>
+    <button class="btn ghost sm" id="wTools">📐 Құралдар</button>
+    <button class="btn ghost sm" id="wFacts">📊 Ақпарат</button>
+    <button class="btn ghost sm" id="wExit">🗺 Картаға қайту</button>
+  </div>
+</div>
+<div class="tourbar" id="tourBar" hidden><div class="tb-head"><span>🔊 САНА · аудиогид</span><b id="tourStep"></b></div><div class="chips2" id="tourChips"></div><div class="tb-ctl"><button id="tPrev" class="icon-btn" title="Алдыңғы">⏮</button><button id="tNext" class="icon-btn" title="Келесі">⏭</button><button id="tStop" class="icon-btn" title="Тоқтату">■</button></div></div>
+<div class="prompt" id="wPrompt" hidden><span id="wPromptTxt"></span><button class="btn gold sm" id="wPromptBtn">Ашу</button></div>
+<aside class="quiz" id="quizBar" hidden>
+  <header><span id="qzMeta"></span><button class="icon-btn" id="qzClose" title="Жабу">×</button></header>
+  <p class="qz-task" id="qzTask"></p>
+  <p class="qz-how">🎮 Дұрыс жауабы бар <b>шарға кіріп өт</b>, оны бас немесе VR-да қолыңмен ұста</p>
+  <div class="fb" id="qzFb" hidden></div>
+  <div class="qz-acts"><button class="btn ghost sm" id="qzHint">💡 Кеңес</button><button class="btn ghost sm" id="qzListen">🔊 Тыңдау</button><button class="btn ghost sm" id="qzBook">📖 3D кітап</button></div>
+</aside>
+<aside class="simpanel" id="simPanel" hidden><header><b id="simTitle"></b><button class="icon-btn" id="simClose" title="Жабу">×</button></header><div class="sim-tabs" id="simTabs"></div><p class="sim-goal" id="simGoal"></p><div id="simParams"></div><button class="btn gold" id="simRun">▶</button><p class="sim-live" id="simLive"></p><div id="simOut"></div></aside>
+<div class="sub" id="sub" hidden><span class="sub-bot">◈</span><p></p><button id="subSkip" class="icon-btn" title="Өткізу">⏭</button></div>
+<div class="touch" aria-hidden="true"><div class="joy" id="joy"><div class="knob" id="knob"></div></div><div class="tbtns"><button id="tUp">▲</button><button id="tDown">▼</button><button id="tE">E</button></div></div>
+<div id="warp" hidden><canvas id="warpCv"></canvas><div class="warp-c"><small>ЦИФРЛЫҚ КӨПІР САЛЫНУДА</small><b id="warpYear">2026</b><span id="warpName"></span></div></div>
+
+<!-- ============ ТЕРЕЗЕЛЕР ============ -->
+<section class="win" data-win="traj" hidden><div class="win-box wide"><header><h2>🧭 Жеке білім траекториясы</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body"></div></div></section>
+
+<section class="win" data-win="itlab" hidden><div class="win-box wide"><header><h2>💻 Информатика зертханасы</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body">
+  <div class="tabs2" id="labTabs"></div><div id="labBody"></div>
+</div></div></section>
+
+<section class="win" data-win="robo" hidden><div class="win-box wide"><header><h2>🤖 Робототехника: робот Зерекке алгоритм жаз</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body"><div id="roboBody"></div></div></div></section>
+
+<section class="win" data-win="online" hidden><div class="win-box wide"><header><h2>🟢 Онлайн сынып: кім қайда саяхаттап жүр</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body">
+  <p class="lead">Қазір сайтта отырған саяхатшылар парта басындағы кейіпкерлер болып көрінеді. Әркімнің қай әлемде жүргенін және ұпайын көре аласың; картада олар кішкентай роботтар болып жүреді. Оқушылар тек көре алады, ал деректерді басқару — мұғалім кабинетінде.</p>
+  <div class="lab-grid robo"><div class="lab-stage"><canvas id="onCanvas"></canvas></div><div class="lab-side"><h4>🏆 Ұпай кестесі</h4><ol class="on-list" id="onList"></ol></div></div>
+</div></div></section>
+
+<section class="win" data-win="machine" hidden><div class="win-box wide"><header><h2>⧗ Уақыт машинасы</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body">
+  <p class="lead">Информатика тарихы — әл-Хорезми алгоритмінен жасанды интеллектке дейін. Жылды таңда — уақыт машинасы сені сол әлемге апарады, ал робот-гид САНА қазақша аудиогидпен бәрін түсіндіреді.</p>
+  <div class="tl" id="tlTrack"></div>
+  <div class="tl-scale"><span>800 ж.</span><span>1400</span><span>2050</span></div>
+  <div class="m-sel" id="mSel"></div>
+  <div class="era-grid" id="machineList"></div>
+</div></div></section>
+
+<section class="win" data-win="worlds" hidden><div class="win-box wide"><header><h2>🌀 Пәнаралық 3D әлемдер</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body">
+  <div class="sum" id="worldSum"></div><div class="wgrid" id="worldGrid"></div>
+</div></div></section>
+
+<section class="win" data-win="scientists" hidden><div class="win-box wide"><header><h2>🎓 Информатика мен ой тарихындағы тұлғалар</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body">
+  <p class="lead">Алгоритмнен жасанды интеллектке дейінгі жолды салған ғалымдар мен ойшылдар. Әр тұлғаның өз порталы бар.</p><div class="sci-grid" id="sciList"></div>
+</div></div></section>
+
+<section class="win" data-win="library" hidden><div class="win-box wide"><header><h2>📚 3D кітапхана</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body">
+  <p class="lead" id="libSum"></p><div class="lib-grid" id="libGrid"></div>
+</div></div></section>
+
+<section class="win" data-win="adal" hidden><div class="win-box"><header><h2>🏅 «Адал азамат» — цифрлық әлемдегі құндылықтар</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body">
+  <p class="lead">Әр әлемде «Адал азамат» тұғыры бар. Цифрлық өмірдегі жағдаятта дұрыс шешім қабылдап, медаль жина: жасанды интеллектті адал қолдану, жалған ақпаратты тексеру, дербес деректерді қорғау. Ұлттық ойындар алаңында асық пен садақ симуляторлары, ал робот зертханасында «Адал азамат роботы» миссиясы күтіп тұр.</p><div class="val-grid" id="adalGrid"></div>
+</div></div></section>
+
+<section class="win" data-win="vehicles" hidden><div class="win-box wide"><header><h2>🛸 Көлік таңдау</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body">
+  <div class="veh-wrap"><div class="veh-stage"><canvas id="vehCanvas"></canvas><p class="veh-calc" id="vehCalc"></p></div><div class="veh-list" id="vehList"></div></div>
+</div></div></section>
+
+<section class="win" data-win="card" hidden><div class="win-box"><header><h2>🌀 Портал</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body"></div></div></section>
+<section class="win" data-win="facts" hidden><div class="win-box"><header><h2>📊 Әлем туралы</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body"></div></div></section>
+<section class="win" data-win="dilemma" hidden><div class="win-box"><header><h2>🏅 «Адал азамат» таңдауы</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body"></div></div></section>
+
+<section class="win" data-win="book" hidden><div class="win-box wide book-box"><header><h2 id="bkTitle">3D кітап</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body book-body">
+  <div class="book-stage"><canvas id="bookCanvas"></canvas><span class="book-tip">🖱 Кітапты айналдыр · 45° бұрышпен ашылады</span></div>
+  <div class="book-side"><div class="bk-meta" id="bkMeta"></div><p class="bk-task" id="bkTask"></p>
+    <div class="bk-form" id="bkForm"><label for="bkAns">Жауабың:</label><div class="bk-row"><input id="bkAns" inputmode="decimal" autocomplete="off" placeholder="мысалы 48"><span id="bkUnit"></span><button class="btn gold" id="bkCheck">Тексеру</button></div><div class="bk-row2"><button class="btn ghost sm" id="bkHint">💡 Кеңес</button><button class="btn ghost sm" id="bkListen">🔊 Тыңдау</button></div></div>
+    <div class="fb" id="bkFb" hidden></div></div>
+</div></div></section>
+
+<!-- ============ ПЕДАГОГИКАЛЫҚ ИДЕЯ ============ -->
+<section class="win" data-win="idea" hidden><div class="win-box wide"><header><h2>💡 Педагогикалық идея</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body idea">
+  <div class="title-page">
+    <img class="tp-photo" src="assets/img/author.jpg" alt="Хожамбергенова Гулшат Бахытжановна">
+    <p class="tp-k">«Педагогикалық идеялар фестивалі» республикалық конкурсы · ТАРАТУҒА ЛАЙЫҚТЫ ПЕДАГОГИКАЛЫҚ ИДЕЯ · TEDx форматы</p>
+    <h3>AI &amp; ADAL AZAMAT</h3>
+    <p class="tp-sub">Жасанды интеллект негізінде пәнаралық оқыту және оқушының жеке білім траекториясын қалыптастыру</p>
+    <button class="btn ghost sm tp-qr" onclick="location.hash='qr'">📱 Сайттың QR-коды</button>
+    <table class="facts"><tr><th>Автордың толық аты-жөні</th><td>Хожамбергенова Гулшат Бахытжановна</td></tr><tr><th>Идеяның атауы</th><td>«AI &amp; ADAL AZAMAT: Жасанды интеллект негізінде пәнаралық оқыту және оқушының жеке білім траекториясын қалыптастыру»</td></tr><tr><th>Бағыты</th><td>«Шеберлік палитрасы» (пән мұғалімдері) — физика-математика бағытындағы пәндер (математика, физика, <b>информатика</b>)</td></tr><tr><th>Қызметі</th><td>Информатика пәнінің мұғалімі</td></tr><tr><th>Білім беру ұйымы</th><td>№11 жалпы білім беретін мектеп</td></tr><tr><th>Ұйымның мекенжайы</th><td>Маңғыстау облысы, Ақтау қаласы, Мұнайлы ауданы</td></tr><tr><th>Телефон, e-mail</th><td><i>автор өтінімде көрсетеді</i></td></tr><tr><th>Баяндама түрі</th><td>TEDx форматындағы баяндама · регламент 7 минут</td></tr></table>
+  </div>
+
+  <details open><summary>1. Аннотация (қазақ тілінде)</summary>
+    <p>«AI &amp; ADAL AZAMAT» — информатика пәнін физика, математика, география, тарих, қазақ тілі мен әдебиеті, биология пәндерімен тоғыстыратын 3D сайт-платформа. Оқушы Қазақстанның цифрлық картасында (оптикалық желілер, байланыс спутниктері, телемұнара, суперкомпьютер, майнинг фермасы) тұлпармен, электрокармен, бүркітпен немесе дронмен саяхаттап, 12 пәнаралық әлемге кіреді. Әр әлемде робот-гид САНА қазақ тілінде аудиогид жүргізеді, 3D кітаптардағы функционалдық сауаттылық есептері шешіледі, «Адал азамат» құндылығына негізделген цифрлық этика жағдаяты талқыланады. Информатика зертханасында оқушы желі құрастырады, компьютер жинайды, екілік кодты меңгереді, жасанды нейронды үйретеді; робот зертханасында роботқа алгоритм жазады. Оқушы тіркелген кезде қызығушылығы мен мақсатын белгілейді, ал ашық ережелі ұсыныс алгоритмі (ЖИ-тьютор) оның деңгейі мен қателерін ескеріп, жеке білім траекториясын құрады. Мұғалім кабинетінде әр оқушының жетістігі, дағды диаграммасы, қызығушылығы және желідегі белсенділігі көрінеді.</p>
+  </details>
+  <details><summary>2. Аннотация (на русском языке)</summary>
+    <p>«AI &amp; ADAL AZAMAT» — 3D сайт-платформа, объединяющая информатику с физикой, математикой, географией, историей, казахским языком и литературой, биологией. Ученик путешествует по цифровой карте Казахстана (оптические сети, спутники связи, телебашня, суперкомпьютер, майнинг-ферма) на тулпаре, электрокаре, беркуте или дроне и посещает 12 межпредметных миров. В каждом мире робот-гид САНА ведёт аудиоэкскурсию на казахском языке, ученик решает задачи на функциональную грамотность в 3D-книгах и обсуждает ситуацию по цифровой этике на основе ценностей «Адал азамат». В лаборатории информатики ученик собирает сеть и компьютер, осваивает двоичный код, обучает искусственный нейрон; в лаборатории робототехники пишет алгоритмы для робота. При регистрации ученик указывает интересы и цель, а прозрачный рекомендательный алгоритм (ИИ-тьютор) с учётом уровня и ошибок строит индивидуальную образовательную траекторию. В кабинете учителя видны достижения каждого ученика, диаграмма навыков, интересы и активность в сети.</p>
+  </details>
+  <details><summary>3. Өзектілігі</summary>
+    <p>Жасанды интеллект оқушының күнделікті өміріне еніп үлгерді, бірақ мектепте екі қайшылық бар: біріншіден, пәндер бір-бірінен бөлек оқытылады — оқушы информатикадағы алгоритмнің физикадағы қозғалыспен, географиядағы координатамен, тілдегі сөз жиілігімен байланысын көрмейді; екіншіден, барлық оқушыға бірдей тапсырма беріледі, ал олардың қызығушылығы мен қарқыны әртүрлі. Оған қоса, оқушылар жасанды интеллектті көбіне дайын жауап көшіру үшін қолданады — бұл академиялық адалдық мәселесін тудырады.</p>
+    <p>«Білім туралы» Заң мен Қазақстан Республикасында білім беруді дамытудың 2023–2029 жылдарға арналған тұжырымдамасы цифрлық білім беру ортасын, функционалдық сауаттылықты және құндылыққа бағдарланған тәрбиені талап етеді. «Адал азамат» құндылықтары цифрлық кеңістікте де өмір сүруі тиіс.</p>
+    <p><b>Педагогикалық идея:</b> информатика — барлық пәнді байланыстыратын «көпір», жасанды интеллект — әр оқушыға жеке жол көрсететін «навигатор», ал «Адал азамат» — сол жолдағы «компас».</p>
+  </details>
+  <details><summary>4. Мақсаты мен міндеттері</summary>
+    <p><b>Мақсаты:</b> жасанды интеллект элементтері бар 3D цифрлық орта арқылы информатиканы басқа пәндермен кіріктіре оқыту, әр оқушының жеке білім траекториясын қалыптастыру және «Адал азамат» құндылықтарын цифрлық мәдениетпен ұштастыру.</p>
+    <ol><li>Информатиканы физика, математика, география, тарих, тіл, биологиямен байланыстыратын 12 пәнаралық 3D әлем мен 36 функционалдық сауаттылық есебін әзірлеу.</li><li>Оқушының қызығушылығын, мақсатын, деңгейі мен қателерін ескеретін ашық (түсіндірілетін) ұсыныс алгоритмін жасап, жеке маршрут құру.</li><li>Практикалық дағдыны дамыту: желі құрастыру, компьютер архитектурасы, екілік код, нейронды үйрету, роботты бағдарламалау.</li><li>Жасанды интеллектті адал әрі сыни тұрғыда қолдануға үйрету: 12 цифрлық этика жағдаяты.</li><li>Қазақ тіліндегі аудиогид арқылы ғылыми-техникалық тілді дамыту.</li><li>Мұғалімге әр оқушының ілгерілеуін, дағды диаграммасын және қызығушылығын көрсететін кабинет ұсыну.</li></ol>
+  </details>
+  <details><summary>5. Мазмұны мен құрылымы</summary>
+    <div class="grid2">
+      <div class="mod"><b>🗺 Қазақстанның цифрлық картасы</b><p>Рельефті 3D карта: оптикалық желі бойымен жүгірген дерек пакеттері, KazSat спутниктері, байланыс мұнаралары; 5 көлік. HUD-та жылдамдық, жол, уақыт, азимут, GPS координата.</p></div>
+      <div class="mod"><b>🌀 12 пәнаралық әлем</b><p>Ақтау №11 мектеп (география), Уақыт музейі (тарих), Байқоңыр мен Көктөбе телемұнарасы (физика), Екібастұз майнинг фермасы (энергия), Астана суперкомпьютері (математика), Абай елі — тіл моделі (тіл), Киберқамал (құқық), Бурабай эко-сенсорлары (биология), робот шеберханасы, ұлттық ойындар, цифрлық зертхана.</p></div>
+      <div class="mod"><b>🧭 Жеке білім траекториясы</b><p>Қызығушылық сауалнамасы → 9 бағыттағы дағды диаграммасы → САНА ұсынған келесі 3 қадам. Әр ұсыныстың себебі көрсетіледі.</p></div>
+      <div class="mod"><b>💻 Информатика зертханасы</b><p>Желі құрастыру (топология, n(n−1):2), компьютер жинау (ағзамен салыстыру), екілік шамдар (2ⁿ), нейронды үйрету (перцептрон).</p></div>
+      <div class="mod"><b>🤖 Робототехника</b><p>Робот Зерекке командалар тізбегін құрастыру: сызықтық алгоритм, цикл, шаршы сызу (периметр), азимут, «Адал азамат роботы». Робот қазақша сөйлейді.</p></div>
+      <div class="mod"><b>🏛 Музей және уақыт машинасы</b><p>Абак → әл-Хорезми → Паскаль мен Ада Лавлейс → ENIAC → микропроцессор → жасанды интеллект.</p></div>
+      <div class="mod"><b>🥽 VR режимі</b><p>Бірінші жақтан көрініс, екі виртуалды қол; VR-гарнитурада WebXR режимі.</p></div>
+      <div class="mod"><b>🟢 Онлайн сынып және кабинеттер</b><p>Оқушы кабинеті, ұпай кестесі, 3D сынып; мұғалім кабинеті: оқушы қосу/жою, нәтиже, қате талдауы, қызығушылықтар, Excel.</p></div>
+    </div>
+    <h4>Мазмұнды бағалау критерийлері бойынша</h4>
+    <ul><li><b>Ақпараттың дұрыстығы:</b> деректер ашық дереккөздерге сүйенеді (Көктөбе телемұнарасы 371,5 м, 1983 ж.; алғашқы спутник 1957 ж.; Екібастұз МАЭС-1 — 4000 МВт; ұлттық суперкомпьютер 2025 ж.; KazLLM 2024 ж.). Модельдік сандар «делік», «шамамен» деп белгіленген.</li><li><b>Ақпаратты таңдау:</b> әр әлем — информатика + бір пән, бір негізгі ұғым, бір құндылық.</li><li><b>Көрнекі материал:</b> кодпен жасалған 3D модельдер, анимацияланған өлшеу құралдары мен тақталар, голограммалар, дағды диаграммасы.</li><li><b>Практикалық қажеттілігі:</b> сабақта, үйірмеде, қашықтан оқытуда қолдануға дайын; браузерде тегін ашылады.</li></ul>
+  </details>
+  <details><summary>6. Пәнаралық байланыс матрицасы</summary>
+    <table class="facts"><tr><th>Информатика + Математика</th><td>екілік жүйе, дәреже (2ⁿ), комбинаторика (құпиясөз), ықтималдық, орташа мән, n(n−1):2</td></tr><tr><th>Информатика + Физика</th><td>сигнал жылдамдығы (t = s : c), толқын ұзындығы (λ = c : f), электр энергиясы (E = P · t), тісті беріліс</td></tr><tr><th>Информатика + География</th><td>GPS координата, азимут, ендік, Каспий деңгейі, оптикалық кабель трассасы</td></tr><tr><th>Информатика + Тарих</th><td>әл-Хорезми мен әл-Фараби, есептеу техникасының уақыт сызығы, Байқоңыр</td></tr><tr><th>Информатика + Тіл мен әдебиет</th><td>токен, сөз жиілігі, тіл моделі, Абайдың қара сөздері</td></tr><tr><th>Информатика + Биология</th><td>заттар интернеті, эко-мониторинг, компьютер мен адам ағзасы, жасанды және табиғи нейрон</td></tr><tr><th>Информатика + Құқық, «Адал азамат»</th><td>дербес деректер, авторлық құқық, жалған ақпарат, жасанды интеллектті адал қолдану</td></tr></table>
+  </details>
+  <details><summary>7. Сабақта қолдану сценарийі (45 минут)</summary>
+    <ol><li><b>Диагностика (5 мин):</b> оқушы тіркеліп, қызығушылығы мен мақсатын белгілейді; САНА жеке маршрут ұсынады.</li><li><b>Зерттеу (12 мин):</b> әр оқушы (немесе жұп) өз маршрутындағы әлемге кіріп, аудиогидті тыңдайды, деректерді дәптерге жазады.</li><li><b>Практика (15 мин):</b> 3D кітаптағы үш есеп; зертханадағы немесе робот алаңындағы бір миссия.</li><li><b>«Адал азамат» (5 мин):</b> цифрлық этика жағдаятын талқылау, таңдауды дәлелдеу.</li><li><b>Қорғау (5 мин):</b> «Менің әлемімде информатика қай пәнмен, қалай байланысты?»</li><li><b>Рефлексия (3 мин):</b> дағды диаграммасындағы өзгерісті қарау, келесі қадамды таңдау.</li></ol>
+  </details>
+  <details><summary>8. Тиімділікті бағалау және күтілетін нәтиже</summary>
+    <ul><li><b>Сандық көрсеткіштер:</b> шешілген есептер (36), медальдар (12), зертхана мен робот миссиялары (9), қате жауаптар саны, жұмсалған уақыт — мұғалім кабинетінде автоматты жиналады, Excel-ге жүктеледі.</li><li><b>Сапалық көрсеткіштер:</b> 9 бағыттағы дағды диаграммасы, деңгей (1–3), жауап дәлдігі, қызығушылықтар картасы.</li><li><b>Диагностика:</b> платформаны қолданғанға дейінгі және кейінгі пәнаралық тапсырмалар нәтижесін, оқу уәжі сауалнамасын салыстыру.</li><li><b>Күтілетін нәтиже:</b> оқушы информатика ұғымдарын басқа пәндерде қолданады; өз оқу жолын саналы таңдайды; жасанды интеллектті көмекші ретінде адал пайдаланады.</li></ul>
+    <p class="note">Ескерту: апробация нәтижелерінің нақты сандарын автор өз сыныптарының деректері бойынша мұғалім кабинетінен алып толтырады.</p>
+  </details>
+  <details><summary>9. TEDx баяндама жоспары (7 минут)</summary>
+    <ol class="ted"><li><b>0:00–0:45 · Ілмек.</b> «Жасанды интеллект оқушының орнына эссе жазып бере алады. Ал оның орнына ойлана ала ма?»</li><li><b>0:45–1:45 · Мәселе.</b> Пәндер бөлек, тапсырма бәріне бірдей, жасанды интеллект — көшіру құралы.</li><li><b>1:45–3:45 · Идея.</b> Тікелей демонстрация: тіркелу → қызығушылық → жеке маршрут → цифрлық карта → әлем → аудиогид → 3D кітап.</li><li><b>3:45–4:45 · Практика.</b> Залдан бір адам роботқа алгоритм құрастырады немесе нейронды үйретеді.</li><li><b>4:45–5:45 · Құндылық.</b> «Адал азамат» жағдаяты: жасанды интеллект жазған эссе. Залмен дауыс беру.</li><li><b>5:45–6:30 · Нәтиже.</b> Мұғалім кабинеті: дағды диаграммасы, қызығушылықтар, онлайн сынып.</li><li><b>6:30–7:00 · Қорытынды.</b> «Информатика — көпір, жасанды интеллект — навигатор, адалдық — компас».</li></ol>
+    <p><b>Сөйлеуді ұйымдастыру:</b> бөліктер арасындағы өтпелер сұрақ арқылы жасалады («Ал мұны қалай шешеміз?»); барлық бөлік бір метафораға (көпір — навигатор — компас) бағынады; қорытынды сол үш сөзді қайталап, идеяның тұтастығын бекітеді.</p>
+  </details>
+  <details><summary>10. Жаңалығы, жеке жетістік және таратуға лайықтылығы</summary>
+    <ul><li>Информатиканы жеті пәнмен және «Адал азамат» құндылықтарымен бір 3D ортада біріктірген қазақ тіліндегі платформа.</li><li>Оқушыға түсінікті, ашық ережелі ЖИ-тьютор: «қара жәшік» емес, әр ұсыныстың себебі көрінеді.</li><li>Туған өлке компоненті: Ақтау, Мұнайлы ауданы №11 мектеп, Каспий оптикалық кабелі.</li><li>Сайт браузерде ашылады (компьютер, планшет, телефон), орнатуды қажет етпейді; мазмұн бір файлда (js/content.js) — кез келген мұғалім өз өлкесін, өз пәнін қоса алады.</li></ul>
+  </details>
+  <details><summary>11. Фестивальге ұсынылатын құжаттар (Ереженің 12–13-тармақтары)</summary>
+    <ul><li>Фестивальге қатысу туралы өтінім;</li><li>қазақ және орыс тілдеріндегі аннотация (осы беттің 1–2-бөлімдері);</li><li>мәтін: А4, MS Word, Times New Roman, 14 кегль, жол аралығы бірыңғай, шет сызығы 25 мм; титул парағында автордың толық аты-жөні, идеяның атауы, бағыты, қызметі, ұйымның және автордың мекенжайы, телефоны, e-mail.</li></ul>
+    <p class="small">3D қозғалтқыш: three.js (MIT). Ат моделі: three.js мысалдары (MIT). Қалған 3D модельдер сайт кодымен жасалған. Аудиогид: Microsoft нейрондық дауысы (kk-KZ).</p>
+  </details>
+</div></div></section>
+
+<section class="win" data-win="author" hidden><div class="win-box"><header><h2>👩‍🏫 Автор</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body">
+  <div class="author-card"><img src="assets/img/author.jpg" alt="Хожамбергенова Гулшат Бахытжановна"><div>
+    <h3>Хожамбергенова Гулшат Бахытжановна</h3><p class="role">Информатика пәнінің мұғалімі · жоба авторы</p>
+    <table class="facts"><tr><th>Мектеп</th><td>№11 жалпы білім беретін мектеп (ЖББМ)</td></tr><tr><th>Мекенжайы</th><td>Маңғыстау облысы, Ақтау қаласы, Мұнайлы ауданы</td></tr><tr><th>Пәні</th><td>Информатика</td></tr><tr><th>Жоба</th><td>«AI &amp; ADAL AZAMAT: Жасанды интеллект негізінде пәнаралық оқыту және оқушының жеке білім траекториясын қалыптастыру»</td></tr><tr><th>Бағыты</th><td>«Шеберлік палитрасы» · физика-математика бағыты (информатика)</td></tr></table>
+    <details open><summary>Идеяның түйіні</summary><p>Информатика — барлық пәнді байланыстыратын көпір, жасанды интеллект — әр оқушыға жеке жол көрсететін навигатор, ал «Адал азамат» құндылықтары — сол жолдан адастырмайтын компас.</p></details>
+  </div></div>
+</div></div></section>
+
+<section class="win" data-win="auth" hidden><div class="win-box"><header><h2>🔐 Кіру / Тіркелу</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body"></div></div></section>
+<section class="win" data-win="me" hidden><div class="win-box wide"><header><h2>👤 Менің кабинетім</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body"></div></div></section>
+<section class="win" data-win="teacher" hidden><div class="win-box wide"><header><h2>👩‍🏫 Мұғалім кабинеті</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body"></div></div></section>
+<section class="win" data-win="qr" hidden><div class="win-box"><header><h2>📱 Сайтқа QR-код арқылы кіру</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body qr-body">
+  <p class="lead">Телефон камерасымен сканерлеңіз — сайт бірден ашылады.</p>
+  <div class="qr-card"><div class="qr-box" id="qrBox"></div><b>AI &amp; ADAL AZAMAT</b><a id="qrUrl" target="_blank" rel="noopener"></a><small>Хожамбергенова Гулшат Бахытжановна · №11 ЖББМ, Мұнайлы ауданы</small></div>
+  <div class="card-acts"><button class="btn gold" id="qrDl">⬇️ QR-кодты PNG жүктеу</button><button class="btn ghost" id="qrCopy">📋 Сілтемені көшіру</button><button class="btn ghost" onclick="window.print()">🖨 Басып шығару</button></div>
+</div></div></section>
+<div class="goal-bar" id="goalBar" hidden><span class="ga" id="goalArr"><svg viewBox="0 0 24 24"><path d="M12 3l7 9h-4.5v9h-5v-9H5z"/></svg></span><div><small>Келесі қадам</small><span id="goalTxt"></span><em id="goalDist"></em></div></div>
+<section class="win" data-win="vrpick" hidden><div class="win-box"><header><h2>🥽 VR режимін таңда</h2><button class="win-x" aria-label="Жабу">×</button></header><div class="win-body">
+  <p class="lead">Виртуалды әлемге екі тәсілмен кіруге болады. Екеуінде де жердегі көрсеткілер келесі қадамды көрсетіп тұрады.</p>
+  <div class="vr-pick">
+    <button class="vr-card" id="vrGlasses">🥽<b>VR көзілдірік</b><span>VR-гарнитурада толық виртуалды шындық ашылады. Гарнитура болмаса, экран екі көзге бөлінеді — телефонды картон немесе пластик VR көзілдірікке салып қарауға болады.</span><i>гарнитура немесе телефон + көзілдірік</i></button>
+    <button class="vr-card" id="vrHands">✋<b>Қол режимі (экранда)</b><span>Көзілдіріксіз: бірінші жақтан көрініс және екі қол. Чиптерді қолға алып, аналық тақтаға қоясың, түймені басасың, жауап шарын түртесің.</span><i>компьютер, тышқан және пернетақта</i></button>
+  </div>
+</div></div></section>
+<div id="toast" hidden></div>
+<pre id="err" hidden></pre>
+<!--BUNDLE-->
+</body>
+</html>

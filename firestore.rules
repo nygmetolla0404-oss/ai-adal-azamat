@@ -1,0 +1,24 @@
+rules_version = '2';
+// AI & ADAL AZAMAT — Firestore қорғау ережелері.
+// Оқушы тек өз деректерін оқып-жаза алады; мұғалім (gulshat) барлық оқушыны көреді, өзгертеді, жояды.
+// Онлайн сыныптағы қысқа белгіні (аты, сыныбы, қай әлемде, ұпайы) тек кірген қатысушылар көреді.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isTeacher() { return signedIn() && request.auth.token.email == 'gulshat@zhoba-c04e4.firebaseapp.com'; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function ownLogin(d) { return d.login + '@zhoba-c04e4.firebaseapp.com' == request.auth.token.email; }
+
+    match /users/{uid} {
+      allow read: if isTeacher() || isSelf(uid);
+      allow create: if isTeacher() || (isSelf(uid) && request.resource.data.role == 's' && ownLogin(request.resource.data) && !('deleted' in request.resource.data));
+      allow update: if isTeacher() || (isSelf(uid) && !('deleted' in resource.data) && request.resource.data.role == 's' && ownLogin(request.resource.data) && !('deleted' in request.resource.data));
+      allow delete: if isTeacher();
+    }
+    match /presence/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isSelf(uid) && (isTeacher() || request.resource.data.id + '@zhoba-c04e4.firebaseapp.com' == request.auth.token.email);
+      allow delete: if isSelf(uid) || isTeacher();
+    }
+  }
+}
